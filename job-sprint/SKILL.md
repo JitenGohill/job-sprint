@@ -25,6 +25,7 @@ Ask these one at a time, in plain words, and offer the closest example in `examp
 7. Paths: your base resume (.docx), a templates file for messages (I can create one), and a tracker (.xlsx, I can create one). Portfolio link, and do postings in your field expect one?
 8. Facts to stay honest about: skills or tools you have beyond the resume, and things you do NOT have.
 Then write `profile.md` from `profile.template.md` with the answers, show it in one short block, and save it in the working folder.
+After that, check which optional tools are available and say once, in one line each, what's missing and where to get it: hiring-panel (https://github.com/alexyc9381/hiring-panel-skill) for resume reviews, a humanizer skill for less AI-sounding messages, and the Apollo.io connector for contact emails. Set each to off if missing; the skill works without them.
 
 ## Hard rules
 - Freshness: only jobs posted within profile: max_posting_age_days (default 7). Skip older ones in one line.
@@ -44,7 +45,7 @@ Speed matters, so don't open postings one by one until the list is merged.
 ## Steps for each job
 1. **Read the posting.** Note company, role, location, posting date, years asked for, and one specific thing about the team, product or projects. If a page shows no date, look for it in the job board's API or page data before guessing; say when a date is unknown.
 2. **Tailor the resume** (see below).
-3. **Find the contact.** Search for people at the company in the order given by profile: contact_priority, preferring people in the job's location or team. At a small company (about 50 people or fewer) or when the hiring manager isn't clear, use profile: small_company_contacts first. Get a work email and LinkedIn URL if a contact tool is available. No one found: give a LinkedIn search string such as `"{first title in contact_priority}" {Company}`. Person but no email: guess firstname@{domain} and mark it unverified.
+3. **Find the contact.** Search for people at the company in the order given by profile: contact_priority, preferring people in the job's location or team. At a small company (about 50 people or fewer) or when the hiring manager isn't clear, use profile: small_company_contacts first. If profile: apollo is on, use it to find the person and their work email and LinkedIn URL. If it's off, don't guess at people: give the user 1-2 LinkedIn search strings for the top titles (e.g. `"{first title in contact_priority}" {Company} {city}`) and set Channel to LinkedIn. With Apollo on but no one found: give a LinkedIn search string such as `"{first title in contact_priority}" {Company}`. Person but no email: guess firstname@{domain} and mark it unverified.
 4. **Draft** from profile: templates_file: a connection note plus either a LinkedIn message or an email. Use the proof points that match the role. If profile: portfolio_required is yes, link the portfolio and name the one or two projects most relevant to this posting. Keep emails under 150 words and LinkedIn messages under 100, with one short ask.
 5. **Humanize** every message (if on).
 6. **Log it** in profile: tracker_file: Date applied, Company, Role, Job link, Location, Contact name, Contact title, Contact email, Contact LinkedIn, Channel (Email if a verified email, else LinkedIn), Message sent (blank until the user confirms), Follow-up date (4 workdays after Message sent), Status = Applied, Notes (resume file used, unverified email). If the sheet has pre-styled empty rows, write into the first empty row instead of appending. If there's no tracker, create one with these columns.
@@ -52,7 +53,7 @@ Speed matters, so don't open postings one by one until the list is merged.
 ## Tailoring the resume
 - Optional review first: if profile: hiring_panel is on, run `/hiring-panel <resume path> <role and company>` with the posting text and use its findings. Don't use its full rebuild as the resume. It leaves `[ADD: ...]` where it needs a fact: ask the user, never fill them in.
 - Make a copy of profile: base_resume and edit only the text of existing runs, so fonts, spacing and layout stay identical:
-  - Location line: profile: location_line_format with the role's city.
+  - Location line: profile: location_line_format with the role's city. If the role is remote, or in the user's home city, leave out the "Relocating to" part. If the user isn't relocating (profile: locations), never add it.
   - Summary: rewrite it for this role, leading with the identity the posting wants, using only resume facts. Same length.
   - Bullets: reword up to about 8 experience bullets in place to use the posting's language and put the most relevant fact first. Keep every number and each bullet's meaning and length; don't merge, split or move bullets.
   - Skills: reorder so what the posting asks for comes first. Add only items in the resume elsewhere or in confirmed_facts; drop anything in not_true.
