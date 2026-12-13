@@ -57,8 +57,14 @@ Speed matters, so don't open postings one by one until the list is merged.
   - Bullets: reword up to about 8 experience bullets in place to use the posting's language and put the most relevant fact first. Keep every number and each bullet's meaning and length; don't merge, split or move bullets.
   - Skills: reorder so what the posting asks for comes first. Add only items in the resume elsewhere or in confirmed_facts; drop anything in not_true.
   - Leave headings, job titles, dates, education and contact lines alone.
+- Re-check (if hiring_panel is on): run hiring-panel again on the tailored resume with the same posting, and keep its verdicts for the output. Don't make another round of edits from it unless the user asks; list what it still flags.
 - Save as `{resume file name} - {Company} {Role}.docx` in a `resumes/` folder next to the base resume. Check it's still the same length as the base (compare extracted line counts, since PDF renderers paginate differently).
 - For many jobs at once, give one sub-agent per job a brief with the posting, the resume text with paragraph numbers, the rules above and confirmed_facts; have each return paragraph number -> new text, then apply them.
 
 ## Output
-One compact block per job: fit line, resume changes in one or two lines (plus any questions), contact, then each message in its own code block so it copies as plain text.
+One compact block per job, in this order:
+1. **Job:** company, role, location, posted date, years asked for, and the job link (the posting URL as a clickable link).
+2. **Resume:** the tailored file name and the changes in one or two lines (summary angle, bullets reworded, skills reorder), plus any questions.
+3. **Hiring panel on the tailored resume** (if on): one line per reviewer with its verdict and the main reason (automated screen, hiring manager, day-one manager, rival applicant, CEO, recruiter, teammate), then "Closest to rejecting:" in one line, then up to 3 issues it still flags. Note any verdict that changed from the first run.
+4. **Contact:** name, title, email (mark unverified), LinkedIn link.
+5. **Messages:** each in its own code block so it copies as plain text.
