@@ -17,6 +17,9 @@ Copy the `job-sprint` folder into your skills folder (for Claude Code, `~/.claud
 
 Copy the closest example to `profile.md` in your working folder and edit it, or let the first run ask you.
 
+## Message templates
+`job-sprint/templates.example.md` has the message rules, four templates (LinkedIn note, LinkedIn message, email to a hiring manager, email to a recruiter), two follow-ups, and an empty **proof bank**. The proof bank (your 3-5 best results, with numbers) is what makes each message specific, so fill it in. On the first run the skill suggests results from your resume and asks you to confirm them.
+
 ## Optional extras
 - [hiring-panel](https://github.com/alexyc9381/hiring-panel-skill): seven-reviewer resume critique before tailoring (best for tech resumes).
 - A humanizer skill to make drafts sound less like AI.

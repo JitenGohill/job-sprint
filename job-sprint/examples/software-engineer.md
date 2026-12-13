@@ -26,7 +26,7 @@
 ## Materials
 - working_folder: ~/job-search
 - base_resume: AlexDoeCV.docx
-- templates_file: Outreach templates.md
+- templates_file: Outreach templates.md (from templates.example.md; proof bank should show: shipped features, speed or cost improvements, scale handled, tests or reliability)
 - tracker_file: Job Tracker.xlsx
 - portfolio_link: https://github.com/alexdoe
 - portfolio_required: no

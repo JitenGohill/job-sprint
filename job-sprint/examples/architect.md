@@ -29,7 +29,7 @@
 ## Materials
 - working_folder: ~/job-search
 - base_resume: SamRiveraResume.docx
-- templates_file: Outreach templates.md
+- templates_file: Outreach templates.md (from templates.example.md; proof bank should show: built or competition projects, your role and phase (SD, DD, CDs), size or budget, and the matching portfolio piece)
 - tracker_file: Job Tracker.xlsx
 - portfolio_link: https://issuu.com/samrivera/portfolio
 - portfolio_required: yes (name the 1-2 portfolio projects closest to the firm's work in each message)
