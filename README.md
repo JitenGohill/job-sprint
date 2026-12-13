@@ -1,22 +1,24 @@
 # job-sprint
 
-A Claude skill for a daily job-application sprint: find fresh junior roles, tailor your resume to each posting, find one relevant person at the company, draft a short humanized message, and log it all in a spreadsheet tracker.
+A Claude skill for a daily job-application sprint, for any field. For each fresh job posting it tailors your resume, finds one relevant person at the company, drafts a short message, and logs it all in a spreadsheet tracker. You do the applying and sending.
 
-## What it does
-- Finds jobs posted in the last 7 days from LinkedIn and the GitHub new-grad lists, removes ones you've already applied to, and shows a short list.
-- Runs [hiring-panel](https://github.com/alexyc9381/hiring-panel-skill) on your resume against each posting, then tailors a copy of your .docx (summary, bullets, skills order) without inventing facts.
-- Uses Apollo.io to find a hiring manager, team lead or recruiter, with work email and LinkedIn.
-- Drafts a LinkedIn note plus a message or email from your templates, and runs it through a humanizer skill.
-- Adds a row per job to an .xlsx tracker with a follow-up date.
+## How it works
+1. **Profile.** Everything about you lives in `profile.md`: your target roles, where to look for jobs, who to contact, your resume and tracker, and the facts it may use. The first time you run the skill it asks you a few questions and writes this file for you.
+2. **Find jobs.** It searches your job sources (LinkedIn plus any boards you list) for postings from the last week, skips ones that are too senior or already in your tracker, and shows a short list.
+3. **Per job.** It tailors a copy of your .docx resume to the posting (summary, bullets, skills order, never inventing facts), finds a contact, drafts a LinkedIn note and an email or message, and adds a tracker row with a follow-up date.
 
 ## Install
-Copy the `job-sprint` folder into your skills folder (for Claude Code, `~/.claude/skills/`), or upload `job-sprint/SKILL.md` as a skill on claude.ai.
+Copy the `job-sprint` folder into your skills folder (for Claude Code, `~/.claude/skills/`), or zip it and upload it as a skill on claude.ai. Then ask Claude for "today's jobs".
 
-## Setup
-Open `job-sprint/SKILL.md` and fill in the "Your setup" section: your working folder, base resume, templates file, tracker, home city, target roles and the facts you've confirmed about your experience.
+## Profiles
+- `job-sprint/profile.template.md`: every field with its default.
+- `job-sprint/examples/software-engineer.md`: junior software / AI engineer in the US.
+- `job-sprint/examples/architect.md`: early-career architect (job boards, portfolio, firm contacts).
 
-## Works with
-- [hiring-panel](https://github.com/alexyc9381/hiring-panel-skill) for resume review
-- A humanizer skill for message rewriting
-- Apollo.io connector for contacts
-- agent-reach (optional) for public LinkedIn job search
+Copy the closest example to `profile.md` in your working folder and edit it, or let the first run ask you.
+
+## Optional extras
+- [hiring-panel](https://github.com/alexyc9381/hiring-panel-skill): seven-reviewer resume critique before tailoring (best for tech resumes).
+- A humanizer skill to make drafts sound less like AI.
+- The Apollo.io connector to find contacts' work emails and LinkedIn profiles.
+Without them, the skill still runs; it just skips those steps.
