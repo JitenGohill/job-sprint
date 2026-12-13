@@ -61,7 +61,7 @@ Speed matters, so don't open postings one by one until the list is merged.
   - Skills: reorder so what the posting asks for comes first. Add only items in the resume elsewhere or in confirmed_facts; drop anything in not_true.
   - Leave headings, job titles, dates, education and contact lines alone.
 - Re-check (if hiring_panel is on): run hiring-panel again on the tailored resume with the same posting, and keep its verdicts for the output. Don't make another round of edits from it unless the user asks; list what it still flags.
-- Save as `{resume file name} - {Company} {Role}.docx` in a `resumes/` folder next to the base resume. Check it's still the same length as the base (compare extracted line counts, since PDF renderers paginate differently).
+- Save as `{resume file name} - {Company} {Role}.docx` in `resumes/{YYYY-MM-DD}/` (today's date) next to the base resume, creating the day folder if needed. hiring-panel's own `.hiring-panel/` files are overwritten each run; that's fine, nothing else needs saving. Check it's still the same length as the base (compare extracted line counts, since PDF renderers paginate differently).
 - For many jobs at once, give one sub-agent per job a brief with the posting, the resume text with paragraph numbers, the rules above and confirmed_facts; have each return paragraph number -> new text, then apply them.
 
 ## Output
