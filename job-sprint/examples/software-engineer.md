@@ -17,7 +17,6 @@
 - max_posting_age_days: 7
 - job_sources:
   - LinkedIn, past week
-  - GitHub new-grad lists: SimplifyJobs/New-Grad-Positions and vanshb03/New-Grad-2027 (cover Workday, Greenhouse, Ashby, Lever, iCIMS). A 🇺🇸 in a title means US citizenship is required.
 
 ## Who to contact
 - contact_priority: engineering manager for the team, team lead or senior engineer, technical recruiter
